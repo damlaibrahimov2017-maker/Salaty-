@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلاتي 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-theme="light">
+    <audio id="azan-audio" src="https://www.islamcan.com/common/azan/azan1.mp3" preload="auto"></audio>
+    <div id="prayer-notification" class="notif-bar"></div>
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="splash-icon"><i class="fas fa-mosque"></i></div>
+            <p class="amiri-font splash-sub">صدقة جارية عن روح المرحوم</p>
+            <h2 class="amiri-font splash-name">حماد مرعي حسن</h2>
+            <h2 class="amiri-font splash-name">فراس حماد مرعي</h2>
+            <h2 class="amiri-font splash-name">محمد حماد مرعي وعائلته</h2>
+            <div class="insta-id">Instagram: <b>_ultv_</b></div>
+        </div>
+    </div>
+
+    <div id="app-wrapper">
+        <div id="prayer-page" class="page active">
+            <header class="top-header">
+                <span id="hijri-date">تحديد التاريخ...</span>
+                <div class="header-btns">
+                    <button onclick="requestNotificationPermission()"><i class="fas fa-bell"></i></button>
+                    <button onclick="toggleTheme()"><i class="fas fa-adjust"></i></button>
+                </div>
+            </header>
+            <div class="hero-card">
+                <h3 id="next-prayer-name">جاري حساب الوقت...</h3>
+                <div id="countdown">00:00:00</div>
+                <p id="gregorian-date"></p>
+            </div>
+            <div id="times-list" class="times-container"></div>
+        </div>
+
+        <div id="imsakia-page" class="page">
+            <h2 class="page-title amiri-font">إمساكية رمضان 2026</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رمضان</th><th>ميلادي</th><th>إمساك</th><th>فجر</th><th>شروق</th><th>ظهر</th><th>عصر</th><th>مغرب</th><th>عشاء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="imsakia-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tasbih-page" class="page">
+            <h2 class="page-title amiri-font">المسبحة الذكية</h2>
+            <div class="tasbih-pro-container">
+                <div class="tasbih-display">
+                    <div class="total-badge">الإجمالي: <span id="total-count">0</span></div>
+                    <div id="counter">0</div>
+                    <p>استغفر الله العظيم واتوب إليه</p>
+                </div>
+                <div class="tasbih-controls">
+                    <button id="tasbih-btn-main" onclick="incrementCounter()">
+                        <div class="pulse-ring"></div>
+                        <i class="fas fa-fingerprint"></i>
+                    </button>
+                    <button id="reset-btn-pro" onclick="resetCounter()">تصفير العداد</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="azkar-page" class="page">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchAzkar('morning', this)">الصباح</button>
+                <button class="tab-btn" onclick="switchAzkar('evening', this)">المساء</button>
+                <button class="tab-btn" onclick="switchAzkar('general', this)">تسبيح</button>
+            </div>
+            <div id="azkar-list"></div>
+        </div>
+
+        <nav class="bottom-bar">
+            <div class="nav-item active" onclick="showPage('prayer-page', this)"><i class="fas fa-clock"></i><span>الرئيسية</span></div>
+            <div class="nav-item" onclick="showPage('imsakia-page', this)"><i class="fas fa-calendar-alt"></i><span>الإمساكية</span></div>
+            <div class="nav-item" onclick="showPage('tasbih-page', this)"><i class="fas fa-circle-notch"></i><span>المسبحة</span></div>
+            <div class="nav-item" onclick="showPage('azkar-page', this)"><i class="fas fa-book-open"></i><span>الأذكار</span></div>
+        </nav>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
